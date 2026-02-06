@@ -1,0 +1,26 @@
+[project]
+name = "iflow-mcp_chenyeju295-mcp_generate_images"
+version = "0.1.0"
+description = "AI Image Generation Service based on Volcengine (Doubao)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=0.1.0",
+    "volcengine-python-sdk[ark]>=0.1.0",
+    "requests>=2.31.0",
+]
+
+[project.scripts]
+iflow-mcp-chenyeju295-mcp-generate-images = "iflow_mcp_chenyeju295_mcp_generate_images.mcp_server:mcp"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["iflow_mcp_chenyeju295_mcp_generate_images"]
+
+[tool.hatch.build]
+include = [
+    "iflow_mcp_chenyeju295_mcp_generate_images/mcp_server.py",
+]
